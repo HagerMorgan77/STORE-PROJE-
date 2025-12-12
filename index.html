@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <!-- =========================
+      META & PAGE SETTINGS
+  ========================== -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trendy Shop</title>
+
+  <!-- =========================
+      CSS FILES
+  ========================== -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cart.css">
+
+  <!-- =========================
+      GOOGLE FONTS
+  ========================== -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- =========================
+      ICONS
+  ========================== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- =========================
+      SWEETALERT2
+  ========================== -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-dark@5/dark.css">
+
+  <!-- =========================
+      SWIPER SLIDER
+  ========================== -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+
+
+<body>
+
+  <!-- =========================
+      NAVBAR START
+  ========================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+
+      <!-- LEFT SIDE -->
+      <div class="nav-left">
+        <div class="logo" aria-hidden="true">
+          <i class="fas fa-store"></i>
+        </div>
+
+        <div class="brand">
+          <div class="site-name">Trendy Shop</div>
+          <div class="site-subtitle">Your Favorite E-store</div>
+        </div>
+
+        <!-- ALL FILTER BUTTON -->
+        <div class="all-filter" id="allFilter">All</div>
+
+        <!-- FILTER OPTIONS (DYNAMIC) -->
+        <nav class="nav-filter"></nav>
+      </div>
+
+      <!-- SEARCH BAR CENTER -->
+      <div class="nav-center" role="search">
+        <div class="search-bar">
+          <input id="search" class="search-input" type="search" placeholder="Search for products or brands..." aria-label="Search">
+          <button id="searchBtn" class="search-btn">
+            <i class="fas fa-search"></i>
+            <span class="search-text">Search</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="nav-right">
+        <button id="themeBtn" class="icon-btn" title="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+
+        <button id="openCart" class="icon-btn" title="Shopping Cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="topCount" class="cart-badge">0</span>
+        </button>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- MOBILE MENU -->
+        <div class="mobile-menu" id="mobileMenu">
+          <div id="mobileCategories"></div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+  <!-- =========================
+      NAVBAR END
+  ========================== -->
+
+
+  <!-- =========================
+      SWIPER SLIDER
+  ========================== -->
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper" id="swiper-wrapper"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+
+  <!-- =========================
+      MAIN CONTENT
+  ========================== -->
+  <main class="container" role="main">
+
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-subtitle">Browse our carefully selected products</p>
+      </div>
+
+      <!-- FILTER BUTTONS -->
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-sort="default">All</button>
+        <button class="filter-btn" data-sort="price-low">Price: Low-High</button>
+        <button class="filter-btn" data-sort="price-high">Price: High-Low</button>
+        <button class="filter-btn" data-sort="rating">Top Rated</button>
+      </div>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <div id="products" class="grid" aria-live="polite">
+      <p>Loading products...</p>
+    </div>
+
+  </main>
+
+
+  <!-- =========================
+      FOOTER START
+  ========================== -->
+  <footer class="footer">
+    <div class="footer-inner">
+
+      <!-- ABOUT -->
+      <div class="footer-col">
+        <h3>Trendy Shop</h3>
+        <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">
+          A complete e-commerce store offering the best products at the best prices with excellent customer service.
+        </p>
+
+        <div style="display: flex; gap: 12px; margin-top: 20px;">
+          <a href="#" class="icon-btn" style="width: 36px; height: 36px;"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="icon-btn" style="width: 36px; height: 36px;"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="icon-btn" style="width: 36px; height: 36px;"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Products</a></li>
+          <li><a href="#">Special Offers</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- ACCOUNT -->
+      <div class="footer-col">
+        <h3>My Account</h3>
+        <ul>
+          <li><a href="#">My Orders</a></li>
+          <li><a href="#">Wishlist</a></li>
+          <li><a href="#">My Address</a></li>
+          <li><a href="#">Account Settings</a></li>
+          <li><a href="#">Logout</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> Riyadh, Saudi Arabia</li>
+          <li><i class="fas fa-phone"></i> 800 123 4567</li>
+          <li><i class="fas fa-envelope"></i> info@trendyshop.com</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      &copy; 2023 Trendy Shop. All rights reserved.
+      <span class="copy">©HAGER MORGAN</span>
+    </div>
+  </footer>
+  <!-- =========================
+      FOOTER END
+  ========================== -->
+
+
+  <!-- =========================
+      CART SHEET
+  ========================== -->
+  <div id="cartSheet" class="cart-sheet" role="dialog" aria-label="Shopping Cart">
+
+    <div class="sheet-head">
+      <div>
+        <div class="title">Shopping Cart</div>
+        <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+          You have <span id="cartCount">0</span> items
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <button id="clearCart" class="icon-btn" title="Clear Cart"><i class="fas fa-trash"></i></button>
+        <button id="closeCart" class="icon-btn" title="Close"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+
+    <div id="cartBody" class="sheet-body"></div>
+
+    <div class="total-row">
+      <div>Total Amount</div>
+      <div id="cartTotal">$0.00</div>
+    </div>
+
+    <button id="checkoutBtn" class="checkout-btn">
+      <i class="fas fa-credit-card"></i>
+      Proceed to Checkout
+    </button>
+
+  </div>
+
+
+  <!-- =========================
+      JS FILES
+  ========================== -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>
